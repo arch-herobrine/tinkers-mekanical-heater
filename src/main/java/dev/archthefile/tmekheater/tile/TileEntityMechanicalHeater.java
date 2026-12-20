@@ -28,11 +28,14 @@ import java.util.List;
 import java.util.Set;
 
 public class TileEntityMechanicalHeater extends TileEntityConfigurableMachine {
+    private static final double AMBIENT_TEMPERATURE = 300D;
+    private static final double MAX_EXTERNAL_COOLING_MULTIPLIER = 5D;
 
     @ContainerSync
     public VariableHeatCapacitor heatCapacitor;
     @SyntheticComputerMethod(getter = "getEnvironmentalLoss")
     public double lastEnvironmentLoss;
+    private double externalCoolingMultiplier = 1D;
 
     @NotNull
     @Override
@@ -61,6 +64,12 @@ public class TileEntityMechanicalHeater extends TileEntityConfigurableMachine {
         return heatCapacitor.getTemperature();
     }
 
+    public void setExternalCoolingMultiplier(double multiplier) {
+        if (Double.isFinite(multiplier)) {
+            externalCoolingMultiplier = Math.max(1D, Math.min(MAX_EXTERNAL_COOLING_MULTIPLIER, multiplier));
+        }
+    }
+
     @NotNull
     @Override
     protected IHeatCapacitorHolder getInitialHeatCapacitors(IContentsListener listener, CachedAmbientTemperature ambientTemperature) {
@@ -74,5 +83,16 @@ public class TileEntityMechanicalHeater extends TileEntityConfigurableMachine {
         super.onUpdateServer();
         lastEnvironmentLoss = simulateEnvironment();
         updateHeatCapacitors(null);
+        if (lastEnvironmentLoss > 0 && externalCoolingMultiplier > 1D) {
+            double extraLoss = Math.min(
+                  lastEnvironmentLoss * (externalCoolingMultiplier - 1D),
+                  Math.max(0D, getTemperature() - AMBIENT_TEMPERATURE)
+            );
+            if (extraLoss > 0) {
+                heatCapacitor.handleHeat(-extraLoss * heatCapacitor.getHeatCapacity());
+                updateHeatCapacitors(null);
+                lastEnvironmentLoss += extraLoss;
+            }
+        }
     }
 }
