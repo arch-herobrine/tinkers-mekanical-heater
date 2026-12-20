@@ -39,7 +39,7 @@ public abstract class FuelModuleMixin implements ExternalFuelModule {
         fuel = Math.max(fuel, 1);
         fuelQuality = Math.max(fuelQuality, 1);
         this.temperature = temperature;
-        rate = 1;
+        rate = temperature / 100;
         parent.setChangedFast();
     }
 }

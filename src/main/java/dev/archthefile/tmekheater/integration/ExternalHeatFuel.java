@@ -24,8 +24,8 @@ public final class ExternalHeatFuel {
             BlockEntity blockEntity = level.getBlockEntity(pos);
             if (blockEntity instanceof TileEntityMechanicalHeater heater) {
                 double temperature = heater.getTemperature();
-                if (Double.isFinite(temperature) && temperature > MEKANISM_AMBIENT_TEMPERATURE) {
-                    int fuelTemperature = (int) temperature;
+                if (Double.isFinite(temperature) && temperature > 1300D) {
+                    int fuelTemperature = (int) Math.min(temperature - 300D, Integer.MAX_VALUE);
                     if (consume) {
                         access.tmekheater$applyExternalFuel(fuelTemperature);
                     }
