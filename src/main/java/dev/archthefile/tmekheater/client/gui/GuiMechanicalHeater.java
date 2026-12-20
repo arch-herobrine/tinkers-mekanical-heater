@@ -11,6 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
 import java.util.Collections;
+import java.util.List;
 
 public class GuiMechanicalHeater extends GuiConfigurableTile<TileEntityMechanicalHeater, MekanismTileContainer<TileEntityMechanicalHeater>> {
     public GuiMechanicalHeater(MekanismTileContainer<TileEntityMechanicalHeater> container, Inventory inv, Component title) {
@@ -21,8 +22,9 @@ public class GuiMechanicalHeater extends GuiConfigurableTile<TileEntityMechanica
     protected void addGuiElements() {
         super.addGuiElements();
         addRenderableWidget(new GuiHeatTab(this, () -> {
+            Component temp = MekanismUtils.getTemperatureDisplay(tile.getTemperature(), UnitDisplayUtils.TemperatureUnit.KELVIN, true);
             Component environment = MekanismUtils.getTemperatureDisplay(tile.lastEnvironmentLoss, UnitDisplayUtils.TemperatureUnit.KELVIN, false);
-            return Collections.singletonList(MekanismLang.DISSIPATED_RATE.translate(environment));
+            return List.of(MekanismLang.TEMPERATURE.translate(temp), MekanismLang.DISSIPATED_RATE.translate(environment));
         }));
     }
 }

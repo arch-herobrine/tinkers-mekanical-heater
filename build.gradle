@@ -151,6 +151,9 @@ dependencies {
     implementation fg.deobf("curse.maven:mekanism-generators-268566:6552914")
     implementation fg.deobf("curse.maven:tinkers-construct-74072:7449219")
     implementation fg.deobf("curse.maven:mantle-74924:7563777")
+    implementation fg.deobf("curse.maven:jade-324717:10373603")
+    implementation fg.deobf("curse.maven:jade-addons-583345:8203724")
+    implementation fg.deobf("curse.maven:etst-lib-1206379:7904844")
 
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 

@@ -4,9 +4,7 @@ import dev.archthefile.tmekheater.registry.TMekHeaterBlocks;
 import mekanism.api.IContentsListener;
 import mekanism.api.RelativeSide;
 import mekanism.api.Upgrade;
-import mekanism.api.heat.IHeatCapacitor;
 import mekanism.api.math.FloatingLong;
-import mekanism.common.capabilities.heat.BasicHeatCapacitor;
 import mekanism.common.capabilities.heat.CachedAmbientTemperature;
 import mekanism.common.capabilities.heat.VariableHeatCapacitor;
 import mekanism.common.capabilities.holder.heat.HeatCapacitorHelper;
@@ -17,7 +15,6 @@ import mekanism.common.inventory.container.sync.dynamic.ContainerSync;
 import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.tile.component.TileComponentConfig;
 import mekanism.common.tile.component.TileComponentEjector;
-import mekanism.common.tile.component.TileComponentUpgrade;
 import mekanism.common.tile.component.config.ConfigInfo;
 import mekanism.common.tile.component.config.DataType;
 import mekanism.common.tile.component.config.slot.HeatSlotInfo;
@@ -26,7 +23,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.*;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Set;
 
 public class TileEntityMechanicalHeater extends TileEntityConfigurableMachine {
 
@@ -66,7 +65,14 @@ public class TileEntityMechanicalHeater extends TileEntityConfigurableMachine {
     @Override
     protected IHeatCapacitorHolder getInitialHeatCapacitors(IContentsListener listener, CachedAmbientTemperature ambientTemperature) {
         HeatCapacitorHelper builder = HeatCapacitorHelper.forSide(this::getDirection);
-        builder.addCapacitor(heatCapacitor = VariableHeatCapacitor.create(Double.MAX_VALUE,ambientTemperature,listener));
+        builder.addCapacitor(heatCapacitor = VariableHeatCapacitor.create(FloatingLong.MAX_VALUE.doubleValue(), () -> 300D, this), RelativeSide.TOP, RelativeSide.BOTTOM, RelativeSide.LEFT, RelativeSide.RIGHT, RelativeSide.BACK, RelativeSide.FRONT);
         return builder.build();
+    }
+
+    @Override
+    public void onUpdateServer() {
+        super.onUpdateServer();
+        lastEnvironmentLoss = simulateEnvironment();
+        updateHeatCapacitors(null);
     }
 }
