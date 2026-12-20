@@ -33,6 +33,7 @@ public class TileEntityMechanicalHeater extends TileEntityConfigurableMachine {
 
     @ContainerSync
     public VariableHeatCapacitor heatCapacitor;
+    @ContainerSync
     @SyntheticComputerMethod(getter = "getEnvironmentalLoss")
     public double lastEnvironmentLoss;
     private double externalCoolingMultiplier = 1D;
