@@ -20,7 +20,12 @@ public abstract class HeatingStructureMultiblockMixin {
     @Final
     protected List<BlockPos> tanks;
 
-    @Inject(method = "isValidBlock", at = @At("HEAD"), cancellable = true, remap = false)
+    @Inject(
+          method = "isValidBlock(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lslimeknights/tconstruct/smeltery/block/entity/multiblock/MultiblockCuboid$CuboidSide;Z)Z",
+          at = @At("HEAD"),
+          cancellable = true,
+          remap = false
+    )
     private void tmekheater$acceptMechanicalHeater(
           Level level, BlockPos pos, MultiblockCuboid.CuboidSide side, boolean isFrame,
           CallbackInfoReturnable<Boolean> cir
