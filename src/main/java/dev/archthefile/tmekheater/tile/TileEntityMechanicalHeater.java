@@ -29,7 +29,6 @@ import java.util.Set;
 
 public class TileEntityMechanicalHeater extends TileEntityConfigurableMachine {
     private static final double AMBIENT_TEMPERATURE = 300D;
-    private static final double MAX_EXTERNAL_COOLING_MULTIPLIER = 5D;
 
     @ContainerSync
     public VariableHeatCapacitor heatCapacitor;
@@ -66,7 +65,7 @@ public class TileEntityMechanicalHeater extends TileEntityConfigurableMachine {
 
     public void setExternalCoolingMultiplier(double multiplier) {
         if (Double.isFinite(multiplier)) {
-            externalCoolingMultiplier = Math.max(1D, Math.min(MAX_EXTERNAL_COOLING_MULTIPLIER, multiplier));
+            externalCoolingMultiplier = Math.max(1D, multiplier);
         }
     }
 
