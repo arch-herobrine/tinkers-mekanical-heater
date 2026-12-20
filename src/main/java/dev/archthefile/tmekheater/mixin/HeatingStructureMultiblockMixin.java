@@ -14,13 +14,13 @@ import slimeknights.tconstruct.smeltery.block.entity.multiblock.MultiblockCuboid
 
 import java.util.List;
 
-@Mixin(HeatingStructureMultiblock.class)
+@Mixin(value = HeatingStructureMultiblock.class, remap = false)
 public abstract class HeatingStructureMultiblockMixin {
-    @Shadow
+    @Shadow(remap = false)
     @Final
     protected List<BlockPos> tanks;
 
-    @Inject(method = "isValidBlock", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "isValidBlock", at = @At("HEAD"), cancellable = true, remap = false)
     private void tmekheater$acceptMechanicalHeater(
           Level level, BlockPos pos, MultiblockCuboid.CuboidSide side, boolean isFrame,
           CallbackInfoReturnable<Boolean> cir

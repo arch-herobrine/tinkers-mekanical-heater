@@ -9,22 +9,22 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 
-@Mixin(FuelModule.class)
+@Mixin(value = FuelModule.class, remap = false)
 public abstract class FuelModuleMixin implements ExternalFuelModule {
-    @Shadow
+    @Shadow(remap = false)
     @Final
     protected MantleBlockEntity parent;
 
-    @Shadow
+    @Shadow(remap = false)
     protected int fuel;
 
-    @Shadow
+    @Shadow(remap = false)
     protected int fuelQuality;
 
-    @Shadow
+    @Shadow(remap = false)
     protected int temperature;
 
-    @Shadow
+    @Shadow(remap = false)
     protected int rate;
 
     @Override

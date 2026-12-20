@@ -14,13 +14,13 @@ import slimeknights.tconstruct.smeltery.block.entity.module.MultitankFuelModule;
 import java.util.List;
 import java.util.function.Supplier;
 
-@Mixin(MultitankFuelModule.class)
+@Mixin(value = MultitankFuelModule.class, remap = false)
 public abstract class MultitankFuelModuleMixin {
-    @Shadow
+    @Shadow(remap = false)
     @Final
     private Supplier<List<BlockPos>> tankSupplier;
 
-    @Inject(method = "findFuel", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "findFuel", at = @At("HEAD"), cancellable = true, remap = false)
     private void tmekheater$tryMechanicalHeater(boolean consume, CallbackInfoReturnable<Integer> cir) {
         FuelModule fuelModule = (FuelModule) (Object) this;
         int temperature = ExternalHeatFuel.find(fuelModule, tankSupplier.get(), consume);

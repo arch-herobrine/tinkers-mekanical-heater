@@ -13,9 +13,9 @@ import slimeknights.tconstruct.smeltery.block.entity.module.SolidFuelModule;
 
 import java.util.List;
 
-@Mixin(SolidFuelModule.class)
+@Mixin(value = SolidFuelModule.class, remap = false)
 public abstract class SolidFuelModuleMixin {
-    @Inject(method = "findFuel", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "findFuel", at = @At("HEAD"), cancellable = true, remap = false)
     private void tmekheater$tryMechanicalHeater(boolean consume, CallbackInfoReturnable<Integer> cir) {
         FuelModule fuelModule = (FuelModule) (Object) this;
         BlockEntity parent = ((ExternalFuelModule) (Object) this).tmekheater$getParent();
