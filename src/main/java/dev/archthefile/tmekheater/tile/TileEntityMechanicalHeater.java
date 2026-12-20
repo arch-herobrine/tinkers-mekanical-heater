@@ -29,7 +29,7 @@ import java.util.Set;
 
 public class TileEntityMechanicalHeater extends TileEntityConfigurableMachine {
     private static final double AMBIENT_TEMPERATURE = 300D;
-    private static final double MAX_EXTERNAL_COOLING_PER_TICK = 0.9D;
+    private static final double HEAT_CAPACITY = 100D;
 
     @ContainerSync
     public VariableHeatCapacitor heatCapacitor;
@@ -74,23 +74,19 @@ public class TileEntityMechanicalHeater extends TileEntityConfigurableMachine {
     @Override
     protected IHeatCapacitorHolder getInitialHeatCapacitors(IContentsListener listener, CachedAmbientTemperature ambientTemperature) {
         HeatCapacitorHelper builder = HeatCapacitorHelper.forSide(this::getDirection);
-        builder.addCapacitor(heatCapacitor = VariableHeatCapacitor.create(FloatingLong.MAX_VALUE.doubleValue(), () -> 300D, this), RelativeSide.TOP, RelativeSide.BOTTOM, RelativeSide.LEFT, RelativeSide.RIGHT, RelativeSide.BACK, RelativeSide.FRONT);
+        builder.addCapacitor(heatCapacitor = VariableHeatCapacitor.create(HEAT_CAPACITY, () -> AMBIENT_TEMPERATURE, this), RelativeSide.TOP, RelativeSide.BOTTOM, RelativeSide.LEFT, RelativeSide.RIGHT, RelativeSide.BACK, RelativeSide.FRONT);
         return builder.build();
     }
 
     @Override
     public void onUpdateServer() {
         super.onUpdateServer();
-        double temperatureBeforeCooling = getTemperature();
         lastEnvironmentLoss = simulateEnvironment();
         updateHeatCapacitors(null);
         if (lastEnvironmentLoss > 0 && externalCoolingMultiplier > 1D) {
-            double maximumTotalLoss = Math.max(0D, temperatureBeforeCooling - AMBIENT_TEMPERATURE)
-                  * MAX_EXTERNAL_COOLING_PER_TICK;
-            double normalLoss = Math.max(0D, temperatureBeforeCooling - getTemperature());
             double extraLoss = Math.min(
                   lastEnvironmentLoss * (externalCoolingMultiplier - 1D),
-                  Math.max(0D, maximumTotalLoss - normalLoss)
+                  Math.max(0D, getTemperature() - AMBIENT_TEMPERATURE)
             );
             if (extraLoss > 0) {
                 heatCapacitor.handleHeat(-extraLoss * heatCapacitor.getHeatCapacity());
