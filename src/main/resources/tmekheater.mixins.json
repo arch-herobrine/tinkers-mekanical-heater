@@ -5,6 +5,10 @@
   "compatibilityLevel": "JAVA_8",
   "refmap": "tmekheater.refmap.json",
   "mixins": [
+    "FuelModuleMixin",
+    "HeatingStructureMultiblockMixin",
+    "MultitankFuelModuleMixin",
+    "SolidFuelModuleMixin"
   ],
   "client": [
   ],
