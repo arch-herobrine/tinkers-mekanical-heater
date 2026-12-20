@@ -15,7 +15,7 @@ public final class ExternalHeatFuel {
     private static final double MIN_SIZE_COOLING_MULTIPLIER = 2D;
     private static final double MAX_COOLING_MULTIPLIER = 5D;
     private static final double COOLING_MULTIPLIER_PER_MB = 0.001D;
-    private static final double COOLING_MULTIPLIER_SCALE = 10D;
+    private static final double COOLING_MULTIPLIER_SCALE = 1D;
 
     private ExternalHeatFuel() {
     }
